@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EF320 Visión — Sistema Completo de Leads</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #D4A017;
+    --gold-light: #F5C842;
+    --gold-dark: #A07812;
+    --black: #060606;
+    --dark: #0E0E0E;
+    --card: #111111;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--black); color:#fff; font-family:'Montserrat',sans-serif; }
+
+  header {
+    text-align:center;
+    padding: 48px 24px 32px;
+    background: radial-gradient(ellipse at 50% 0%, #1a1400, #060606 70%);
+    border-bottom: 1px solid rgba(212,160,23,0.2);
+  }
+  .logo-text {
+    font-family:'Playfair Display',serif;
+    font-size:2.4rem;
+    font-weight:900;
+    color:#C0C0C0;
+  }
+  .logo-text span { color:var(--gold-light); }
+  .logo-sub { font-size:1rem; color:var(--gold); font-style:italic; margin-top:4px; }
+  header p { font-size:0.85rem; color:#888; margin-top:10px; font-weight:300; }
+
+  nav {
+    display:flex;
+    overflow-x:auto;
+    gap:4px;
+    padding:16px 24px;
+    background:#0a0a0a;
+    border-bottom:1px solid rgba(212,160,23,0.1);
+    position:sticky; top:0; z-index:100;
+    scrollbar-width:none;
+  }
+  nav::-webkit-scrollbar { display:none; }
+  .nav-btn {
+    flex-shrink:0;
+    padding:9px 18px;
+    background:transparent;
+    border:1px solid rgba(212,160,23,0.25);
+    color:#aaa;
+    font-family:'Montserrat',sans-serif;
+    font-size:0.75rem;
+    font-weight:600;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    cursor:pointer;
+    transition:all 0.25s;
+    white-space:nowrap;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    background:linear-gradient(135deg,var(--gold-light),var(--gold-dark));
+    color:#000;
+    border-color:transparent;
+  }
+
+  .panel { display:none; padding:40px 24px; max-width:900px; margin:0 auto; }
+  .panel.active { display:block; }
+
+  .panel-title {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1.6rem,3vw,2.2rem);
+    margin-bottom:8px;
+  }
+  .panel-title span { color:var(--gold-light); }
+  .panel-sub { font-size:0.85rem; color:#888; margin-bottom:36px; font-weight:300; }
+
+  .step-card {
+    background:var(--card);
+    border:1px solid rgba(212,160,23,0.12);
+    border-left:3px solid var(--gold);
+    padding:28px 28px;
+    margin-bottom:20px;
+    position:relative;
+    transition:border-color 0.2s;
+  }
+  .step-card:hover { border-color:rgba(212,160,23,0.4); }
+
+  .step-num {
+    display:inline-flex;
+    align-items:center; justify-content:center;
+    width:32px; height:32px;
+    background:linear-gradient(135deg,var(--gold-light),var(--gold-dark));
+    color:#000;
+    font-weight:900;
+    font-size:0.85rem;
+    border-radius:50%;
+    margin-bottom:14px;
+  }
+  .step-card h3 {
+    font-family:'Playfair Display',serif;
+    font-size:1.15rem;
+    color:#fff;
+    margin-bottom:10px;
+  }
+  .step-card p { font-size:0.88rem; color:#aaa; line-height:1.7; font-weight:300; }
+  .step-card .link-box {
+    margin-top:14px;
+    background:#0d0d0d;
+    border:1px dashed rgba(212,160,23,0.3);
+    padding:10px 16px;
+    font-size:0.8rem;
+    color:var(--gold-light);
+    font-weight:600;
+  }
+  .tag {
+    display:inline-block;
+    padding:3px 10px;
+    font-size:0.68rem;
+    font-weight:700;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    border-radius:2px;
+    margin-bottom:10px;
+  }
+  .tag.free { background:rgba(34,197,94,0.15); color:#4ade80; }
+  .tag.paid { background:rgba(212,160,23,0.15); color:var(--gold-light); }
+  .tag.recommended { background:rgba(99,102,241,0.15); color:#a5b4fc; }
+
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px; }
+  @media(max-width:600px){ .two-col{ grid-template-columns:1fr; } }
+
+  .info-card {
+    background:var(--card);
+    border:1px solid rgba(212,160,23,0.12);
+    padding:22px;
+  }
+  .info-card .icon { font-size:1.6rem; margin-bottom:10px; }
+  .info-card h4 { font-size:0.95rem; font-weight:700; margin-bottom:6px; color:var(--gold-light); }
+  .info-card p { font-size:0.82rem; color:#999; line-height:1.6; font-weight:300; }
+
+  .pipeline {
+    display:flex;
+    flex-wrap:wrap;
+    gap:0;
+    margin:24px 0;
+    background:var(--card);
+    border:1px solid rgba(212,160,23,0.15);
+    overflow:hidden;
+  }
+  .pipe-stage {
+    flex:1;
+    min-width:130px;
+    padding:18px 14px;
+    border-right:1px solid rgba(212,160,23,0.1);
+    position:relative;
+  }
+  .pipe-stage:last-child { border-right:none; }
+  .pipe-stage.bonus { background:rgba(212,160,23,0.07); }
+  .pipe-stage .stage-label {
+    font-size:0.65rem;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:6px;
+  }
+  .pipe-stage h5 { font-size:0.85rem; font-weight:700; margin-bottom:4px; }
+  .pipe-stage p { font-size:0.72rem; color:#777; line-height:1.5; font-weight:300; }
+
+  .email-block {
+    background:#0c0c0c;
+    border:1px solid rgba(212,160,23,0.15);
+    padding:24px;
+    margin-bottom:20px;
+  }
+  .email-block .email-header {
+    font-size:0.7rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:16px;
+    padding-bottom:10px;
+    border-bottom:1px solid rgba(212,160,23,0.15);
+  }
+  .email-field { margin-bottom:14px; }
+  .email-field .label { font-size:0.7rem; color:#555; font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:4px; }
+  .email-field .value { font-size:0.9rem; color:#ddd; line-height:1.6; }
+  .email-field .value.subject { color:var(--gold-light); font-weight:600; }
+
+  .ad-block {
+    background:var(--card);
+    border:1px solid rgba(212,160,23,0.2);
+    overflow:hidden;
+    margin-bottom:20px;
+  }
+  .ad-header {
+    background:linear-gradient(135deg,#1a1200,#0d0d0d);
+    padding:16px 24px;
+    border-bottom:1px solid rgba(212,160,23,0.2);
+    font-size:0.7rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+  .ad-body { padding:24px; }
+  .ad-body h4 { font-family:'Playfair Display',serif; font-size:1.1rem; margin-bottom:10px; }
+  .ad-body p { font-size:0.88rem; color:#aaa; line-height:1.7; margin-bottom:14px; font-weight:300; }
+  .ad-cta {
+    display:inline-block;
+    padding:10px 24px;
+    background:linear-gradient(135deg,var(--gold-light),var(--gold-dark));
+    color:#000;
+    font-weight:700;
+    font-size:0.78rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+  }
+
+  .checklist { list-style:none; margin-top:20px; }
+  .checklist li {
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    padding:12px 0;
+    border-bottom:1px solid rgba(255,255,255,0.05);
+    font-size:0.88rem;
+    color:#bbb;
+    font-weight:300;
+  }
+  .checklist li:last-child { border-bottom:none; }
+  .checklist li .check {
+    flex-shrink:0;
+    width:22px; height:22px;
+    border:2px solid rgba(212,160,23,0.4);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--gold);
+    font-size:0.75rem;
+    cursor:pointer;
+    transition:all 0.2s;
+  }
+  .checklist li.done .check { background:var(--gold); color:#000; border-color:var(--gold); }
+  .checklist li.done span { text-decoration:line-through; color:#555; }
+
+  .divider { height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:32px 0; }
+
+  footer {
+    text-align:center;
+    padding:32px;
+    border-top:1px solid rgba(212,160,23,0.1);
+    font-size:0.75rem;
+    color:#444;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-text">EF<span>320</span></div>
+  <div class="logo-sub">Visión</div>
+  <p>Sistema Completo: Publicación · Automatización · CRM de Leads · Bonus Ejecutivos</p>
+</header>
+
+<nav>
+  <button class="nav-btn active" onclick="showPanel('publicar')">🌐 Publicar</button>
+  <button class="nav-btn" onclick="showPanel('crm')">📊 CRM & Leads</button>
+  <button class="nav-btn" onclick="showPanel('emails')">📧 Emails Auto</button>
+  <button class="nav-btn" onclick="showPanel('anuncios')">📱 Anuncios</button>
+  <button class="nav-btn" onclick="showPanel('bonus')">⭐ Bonus Ejecutivo</button>
+  <button class="nav-btn" onclick="showPanel('checklist')">✅ Checklist</button>
+</nav>
+
+<!-- PANEL: PUBLICAR -->
+<div id="panel-publicar" class="panel active">
+  <h2 class="panel-title">Publica tu <span>Landing Page</span></h2>
+  <p class="panel-sub">3 opciones para tener tu página en vivo hoy mismo</p>
+
+  <div class="step-card">
+    <div class="tag free">Gratis · 5 minutos</div>
+    <div class="step-num">1</div>
+    <h3>Netlify Drop — La más rápida</h3>
+    <p>Arrastra y suelta el archivo <strong style="color:#fff;">ef320-landing.html</strong> que ya tienes. En menos de 5 minutos tienes un link público para compartir.</p>
+    <div class="link-box">🔗 Ve a: app.netlify.com/drop → arrastra el archivo → copia el link</div>
+  </div>
+
+  <div class="step-card">
+    <div class="tag recommended">Recomendado</div>
+    <div class="step-num">2</div>
+    <h3>Netlify + Dominio Propio</h3>
+    <p>Compra <strong style="color:#fff;">ef320vision.com</strong> en Namecheap (~$12/año). Conecta tu dominio a Netlify en 10 minutos. Resultado: una URL profesional que transmite confianza a tus clientes.</p>
+    <div class="link-box">🔗 namecheap.com → busca "ef320vision" → compra → configura nameservers a Netlify</div>
+  </div>
+
+  <div class="step-card">
+    <div class="tag paid">Opción Premium</div>
+    <div class="step-num">3</div>
+    <h3>GoHighLevel — Todo en uno</h3>
+    <p>Sube la página dentro de GoHighLevel (GHL). Ventaja: el formulario conecta automáticamente con el CRM, los leads entran directo al pipeline y se activan las automatizaciones sin configuración extra.</p>
+    <div class="link-box">🔗 gohighlevel.com — $97/mes · prueba gratuita 14 días</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3 style="font-family:'Playfair Display',serif; margin-bottom:16px;">Conecta el formulario con tu CRM</h3>
+  <div class="two-col">
+    <div class="info-card">
+      <div class="icon">⚡</div>
+      <h4>Zapier (gratis)</h4>
+      <p>Conecta tu formulario (HTML + Formspree) con HubSpot o Google Sheets. Cada vez que alguien llena el form, el lead aparece en tu CRM automáticamente.</p>
+    </div>
+    <div class="info-card">
+      <div class="icon">📋</div>
+      <h4>Formspree</h4>
+      <p>Agrega action="https://formspree.io/f/TU-ID" al formulario. Recibes los leads por email y puedes exportarlos. Gratis hasta 50 envíos/mes.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PANEL: CRM -->
+<div id="panel-crm" class="panel">
+  <h2 class="panel-title">Tu <span>CRM de Leads</span></h2>
+  <p class="panel-sub">Pipeline personalizado para EF320 Visión — con etapa especial para Bonus Ejecutivos</p>
+
+  <h3 style="font-family:'Playfair Display',serif; font-size:1rem; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:16px;">Pipeline: Financial Strategy Clients</h3>
+
+  <div class="pipeline">
+    <div class="pipe-stage">
+      <div class="stage-label">Etapa 1</div>
+      <h5>🆕 Nuevo Lead</h5>
+      <p>Llegó del formulario o anuncio</p>
+    </div>
+    <div class="pipe-stage">
+      <div class="stage-label">Etapa 2</div>
+      <h5>📞 Contacto</h5>
+      <p>Intento de llamada / mensaje</p>
+    </div>
+    <div class="pipe-stage">
+      <div class="stage-label">Etapa 3</div>
+      <h5>📅 Consulta</h5>
+      <p>Cita agendada en Calendly</p>
+    </div>
+    <div class="pipe-stage bonus">
+      <div class="stage-label">⭐ Especial</div>
+      <h5>💎 Bonus Ejecutivo</h5>
+      <p>Perfil de alto potencial</p>
+    </div>
+    <div class="pipe-stage">
+      <div class="stage-label">Etapa 4</div>
+      <h5>📊 Presentación</h5>
+      <p>Plan presentado al cliente</p>
+    </div>
+    <div class="pipe-stage">
+      <div class="stage-label">Etapa 5</div>
+      <h5>✅ Cliente</h5>
+      <p>Onboarding completado</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3 style="font-family:'Playfair Display',serif; margin-bottom:16px;">Configura HubSpot Gratis en 15 min</h3>
+
+  <div class="step-card">
+    <div class="tag free">Gratis</div>
+    <div class="step-num">1</div>
+    <h3>Crea tu cuenta en HubSpot</h3>
+    <p>Ve a <strong style="color:#fff;">hubspot.com</strong> → Sign up gratis. Usa tu email profesional. Elige "Sales" como tu área principal.</p>
+    <div class="link-box">🔗 hubspot.com/products/crm</div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">2</div>
+    <h3>Crea el Pipeline "EF320 Clientes"</h3>
+    <p>Settings → Sales → Pipelines → Create Pipeline. Agrega las etapas exactamente como están arriba. En la etapa <strong style="color:#F5C842;">💎 Bonus Ejecutivo</strong> activa un color diferente para que resalte.</p>
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">3</div>
+    <h3>Agrega propiedades personalizadas</h3>
+    <p>En cada contacto agrega estos campos: Meta Financiera Principal, Ingreso Anual Estimado, ¿Tiene empresa propia?, Modalidad de consulta preferida. Esto te ayuda a identificar rápido quién califica para Bonus Ejecutivo.</p>
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">4</div>
+    <h3>Conecta tu formulario</h3>
+    <p>HubSpot tiene su propio constructor de formularios. Crea el mismo formulario de la landing page dentro de HubSpot → cada envío crea automáticamente un contacto en "Nuevo Lead".</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="two-col">
+    <div class="info-card">
+      <div class="icon">🚀</div>
+      <h4>GoHighLevel (GHL)</h4>
+      <p>Si quieres todo en una sola plataforma: landing page + CRM + emails + SMS + Calendly. La opción más poderosa para agentes financieros. $97/mes.</p>
+    </div>
+    <div class="info-card">
+      <div class="icon">📊</div>
+      <h4>Google Sheets + Zapier</h4>
+      <p>La opción más simple y gratis. Zapier recibe el lead del formulario y lo agrega a una hoja de Google. Funciona bien para empezar.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PANEL: EMAILS -->
+<div id="panel-emails" class="panel">
+  <h2 class="panel-title">Emails <span>Automáticos</span></h2>
+  <p class="panel-sub">Secuencia de seguimiento que trabaja por ti 24/7</p>
+
+  <div class="email-block">
+    <div class="email-header">📧 Email #1 — Se envía inmediatamente al registrarse</div>
+    <div class="email-field">
+      <div class="label">Para</div>
+      <div class="value">{{nombre del lead}}</div>
+    </div>
+    <div class="email-field">
+      <div class="label">Asunto</div>
+      <div class="value subject">✅ Tu consulta con EF320 Visión está confirmada, {{nombre}}</div>
+    </div>
+    <div class="email-field">
+      <div class="label">Cuerpo</div>
+      <div class="value">
+        Hola {{nombre}},<br><br>
+        Gracias por dar el primer paso hacia tu <strong style="color:#F5C842;">libertad financiera</strong>.<br><br>
+        He recibido tu solicitud y me voy a comunicar contigo dentro de las próximas 24 horas para confirmar los detalles de tu consulta gratuita.<br><br>
+        Mientras tanto, aquí te comparto algo importante: <strong style="color:#fff;">el 80% de las personas que tienen un plan financiero personalizado logran sus metas 3 veces más rápido</strong> que quienes no lo tienen.<br><br>
+        Pronto hablamos,<br><br>
+        <strong style="color:#D4A017;">Angel Chavez</strong><br>
+        EF320 Visión — Plan Financiero para tu Libertad Financiera
+      </div>
+    </div>
+  </div>
+
+  <div class="email-block">
+    <div class="email-header">📧 Email #2 — Se envía 48 horas después si no hay respuesta</div>
+    <div class="email-field">
+      <div class="label">Asunto</div>
+      <div class="value subject">{{nombre}}, ¿sigues interesado en tu plan financiero?</div>
+    </div>
+    <div class="email-field">
+      <div class="label">Cuerpo</div>
+      <div class="value">
+        Hola {{nombre}},<br><br>
+        Sé que la vida está ocupada — por eso quiero hacerte esto muy fácil.<br><br>
+        Tu consulta gratuita de 15 minutos puede cambiar el rumbo de tus finanzas. Solo necesitamos una conversación para diseñar <strong style="color:#fff;">tu plan personalizado</strong>.<br><br>
+        Haz clic aquí para elegir el horario que mejor te convenga:<br>
+        <strong style="color:#F5C842;">👉 [Enlace de Calendly aquí]</strong><br><br>
+        Si ya no te interesa, no hay problema — solo dímelo y no te escribo más.<br><br>
+        Con gusto,<br>
+        <strong style="color:#D4A017;">Angel Chavez · EF320 Visión</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="email-block">
+    <div class="email-header">⭐ Email Especial — Para leads de Bonus Ejecutivo</div>
+    <div class="email-field">
+      <div class="label">Asunto</div>
+      <div class="value subject">{{nombre}}, tienes acceso a algo exclusivo</div>
+    </div>
+    <div class="email-field">
+      <div class="label">Cuerpo</div>
+      <div class="value">
+        Hola {{nombre}},<br><br>
+        Basado en tu perfil, creo que puedes calificar para nuestro <strong style="color:#F5C842;">programa de Bonus Ejecutivo</strong> — un plan diseñado específicamente para profesionales y empresarios que quieren maximizar sus beneficios financieros.<br><br>
+        Este programa incluye estrategias avanzadas de protección de activos, optimización fiscal y construcción de patrimonio a largo plazo.<br><br>
+        Me gustaría explicarte los detalles en una llamada privada de 20 minutos. Tengo disponibilidad esta semana.<br><br>
+        <strong style="color:#F5C842;">👉 [Agendar llamada exclusiva — Calendly]</strong><br><br>
+        Saludos,<br>
+        <strong style="color:#D4A017;">Angel Chavez · EF320 Visión</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3 style="font-family:'Playfair Display',serif; margin-bottom:16px;">¿Dónde configurar la automatización?</h3>
+  <div class="two-col">
+    <div class="info-card">
+      <div class="icon">🆓</div>
+      <h4>HubSpot Gratis</h4>
+      <p>Crea una secuencia de emails: Marketing → Emails → Automation. Activa cuando "Formulario enviado". Configura los delays (inmediato, 48h, etc.).</p>
+    </div>
+    <div class="info-card">
+      <div class="icon">⚡</div>
+      <h4>GoHighLevel</h4>
+      <p>Automatización visual con drag & drop. Email + SMS + WhatsApp automáticos. La herramienta más completa para seguimiento de leads financieros.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PANEL: ANUNCIOS -->
+<div id="panel-anuncios" class="panel">
+  <h2 class="panel-title">Anuncios para <span>Redes Sociales</span></h2>
+  <p class="panel-sub">Textos listos para Facebook, Instagram, TikTok y YouTube</p>
+
+  <div class="ad-block">
+    <div class="ad-header">📘 Facebook & Instagram — Anuncio de Lead Generation</div>
+    <div class="ad-body">
+      <h4>¿Trabajas duro pero el dinero no alcanza?</h4>
+      <p>La mayoría de las personas ganan bien pero no saben cómo hacer que su dinero trabaje <em>para ellos</em>. Con un plan financiero personalizado puedes:<br><br>
+      ✅ Proteger a tu familia con un fondo sólido<br>
+      ✅ Construir riqueza de forma inteligente<br>
+      ✅ Retirarte antes de lo que crees posible<br><br>
+      Agenda tu <strong>consulta GRATIS de 15 minutos</strong> con EF320 Visión y descubre qué estrategia se adapta a tu vida.</p>
+      <span class="ad-cta">Quiero mi consulta gratis</span>
+    </div>
+  </div>
+
+  <div class="ad-block">
+    <div class="ad-header">🎵 TikTok — Caption para video educativo</div>
+    <div class="ad-body">
+      <h4>Script para video de 30-60 segundos</h4>
+      <p>
+        <em>"¿Cuánto dinero necesitas para retirarte? La mayoría no sabe la respuesta — y eso es exactamente el problema."</em><br><br>
+        [Pausa dramática]<br><br>
+        "Hoy te voy a explicar en 60 segundos la diferencia entre las personas que logran la libertad financiera y las que no. Y no tiene que ver con cuánto ganas."<br><br>
+        [Explica 1 concepto clave: fondo de emergencia, seguro de vida, inversión indexada]<br><br>
+        "Si quieres un plan personalizado para TI, el link está en mi bio. La consulta es gratis."
+      </p>
+      <div style="margin-top:12px; font-size:0.8rem; color:var(--gold);">
+        #LibertadFinanciera #PlanFinanciero #EF320Vision #FinanzasPersonales #DineroInteligente
+      </div>
+    </div>
+  </div>
+
+  <div class="ad-block">
+    <div class="ad-header">▶️ YouTube — Descripción del canal / video</div>
+    <div class="ad-body">
+      <h4>Descripción del canal</h4>
+      <p>Bienvenido a EF320 Visión — tu guía para la libertad financiera.<br><br>
+      Aquí aprenderás estrategias reales para proteger a tu familia, hacer crecer tu dinero y construir el futuro que mereces. Sin promesas vacías, solo planes que funcionan.<br><br>
+      📅 ¿Listo para tu plan personalizado? Agenda tu consulta gratuita: [link de landing page]<br>
+      📧 Contacto: [tu email]</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="step-card">
+    <div class="tag recommended">Estrategia recomendada</div>
+    <h3>Cómo publicar con Meta Ads (Facebook + Instagram)</h3>
+    <p>1. Ve a <strong style="color:#fff;">business.facebook.com</strong> → Ads Manager<br>
+    2. Crea campaña → objetivo: <strong style="color:#F5C842;">Lead Generation</strong><br>
+    3. Audiencia: 25-55 años, intereses en "finanzas personales", "inversiones", "seguro de vida"<br>
+    4. Usa el formulario nativo de Facebook (se llena sin salir de la app)<br>
+    5. Conecta Zapier → los leads van directo a tu CRM<br>
+    6. Presupuesto sugerido para empezar: $5-10/día</p>
+  </div>
+</div>
+
+<!-- PANEL: BONUS EJECUTIVO -->
+<div id="panel-bonus" class="panel">
+  <h2 class="panel-title">Sistema <span>Bonus Ejecutivo</span></h2>
+  <p class="panel-sub">Identifica y gestiona tus leads de mayor valor</p>
+
+  <div class="step-card" style="border-left-color:#F5C842;">
+    <div class="tag recommended">¿Qué es un lead Bonus Ejecutivo?</div>
+    <h3>Perfil del Cliente Ejecutivo</h3>
+    <p>Son los leads con mayor potencial de comisión. Identifícalos cuando mencionen alguno de estos factores en el formulario o en la consulta inicial:</p>
+    <ul style="list-style:none; margin-top:14px;">
+      <li style="padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05); font-size:0.85rem; color:#bbb;">💼 Dueño de negocio o empresa propia</li>
+      <li style="padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05); font-size:0.85rem; color:#bbb;">💰 Ingreso anual $60,000+</li>
+      <li style="padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05); font-size:0.85rem; color:#bbb;">📋 Interés en planes de retiro empresariales</li>
+      <li style="padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05); font-size:0.85rem; color:#bbb;">👨‍👩‍👧 Familia con hijos y necesidad de protección</li>
+      <li style="padding:8px 0; font-size:0.85rem; color:#bbb;">🏠 Propietario o con activos que proteger</li>
+    </ul>
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">1</div>
+    <h3>Agrega la pregunta clave al formulario</h3>
+    <p>En el formulario de la landing page, agrega una pregunta de selección múltiple: <strong style="color:#F5C842;">"¿Cuál describe mejor tu situación?"</strong> con opciones: Empleado / Dueño de negocio / Profesional independiente / Otro. Los que elijan "Dueño de negocio" o "Profesional independiente" → auto-tag Bonus Ejecutivo.</p>
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">2</div>
+    <h3>Tag automático en HubSpot/GHL</h3>
+    <p>Crea una automatización: Si "Situación = Dueño de negocio" → agregar tag "💎 Bonus Ejecutivo" + mover a etapa especial del pipeline + enviar email exclusivo (ver sección de Emails).</p>
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">3</div>
+    <h3>Vista filtrada de Bonus Ejecutivos</h3>
+    <p>En HubSpot: Contacts → Filter by "Tag = Bonus Ejecutivo". Guarda esta vista como favorita para verla todos los días. Estos son tus leads prioritarios — síguelos dentro de 2 horas.</p>
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">4</div>
+    <h3>Secuencia de seguimiento diferenciada</h3>
+    <p>Los leads normales reciben 2 emails automáticos. Los Bonus Ejecutivos reciben: Email exclusivo (día 1) + SMS personalizado (día 2) + Llamada directa (día 3). La velocidad de respuesta es clave — el primer agente que llama generalmente gana el cliente.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="info-card" style="border:1px solid rgba(212,160,23,0.3);">
+    <div class="icon">💡</div>
+    <h4>Tip Pro: Calendly para Bonus Ejecutivos</h4>
+    <p>Crea un tipo de cita diferente en Calendly: "Consulta Ejecutiva — 30 min" (vs. 15 min para leads normales). Esto comunica exclusividad y te da más tiempo para presentar la propuesta completa. Usa el link de esta cita solo en el email de Bonus Ejecutivo.</p>
+  </div>
+</div>
+
+<!-- PANEL: CHECKLIST -->
+<div id="panel-checklist" class="panel">
+  <h2 class="panel-title">Tu <span>Checklist de Lanzamiento</span></h2>
+  <p class="panel-sub">Haz clic en cada tarea al completarla — tu progreso se guarda en esta sesión</p>
+
+  <h3 style="font-family:'Playfair Display',serif; font-size:1rem; color:var(--gold); margin-bottom:12px; text-transform:uppercase; letter-spacing:0.1em;">🌐 Publicar Landing Page</h3>
+  <ul class="checklist" id="list1">
+    <li onclick="toggleCheck(this)"><div class="check">✓</div><span>Descargar el archivo ef320-landing.html</span></li>
+    <li onclick="toggleCheck(this)"><div class="check">✓</div><span>Subir a Netlify Drop (app.netlify.com/drop)</span></li>
+    <li onclick="toggleCheck(this)"><div class="check">✓</div><span>Copiar el link público y guardarlo</span></li>
+    <li onclick="toggleCheck(this)"><div class="check">✓</div><span>Conectar formulario con Formspree o HubSpot</span></li>
+    <li onclick="toggleCheck(this)"><div class="check">✓</div><span>Agregar link de Calendly al formulario</span></li>
+  </ul>
+
+  <div class="divider"></div>
+
+  <h3 style="font-family:'Playfair Display',serif; font-size:1rem; color:var(--gold); margin-bottom:12px; text-transform:uppercase; letter-spacing:0.1em;">📊 Configurar CRM</h3>
+  <ul class="checklist">
+    <li onclick="toggleCheck(this)"><div class="check">✓</div><span>Crear cuenta en HubSpot (gratis)</span></li>
+    <li onclick="toggleCheck(this)"><div class="check">✓</div><span>Crear pipeline "EF320 Clientes" con 6 etapas</span></li>
+    <li onclick="toggleCheck(this)"><div class="check">✓</div><span>Agregar etapa especial "💎 Bonus Ejecutivo"</span></li>
+    <li onclick="toggleCheck(this)"><div class="check">✓</div><span>Agregar propiedades personalizadas a contactos</span></li>
+    <li onclick="toggleCheck(this)"><div class="check">✓</div><span>Conectar formulario de landing con HubSpot</span></li>
+  </ul>
+
+  <div class="divider"></div>
+
+  <h3 style="font-family:'Playfair Display',serif; font-size:1rem; color:var(--gold); margin-bottom:12px; text-transform:uppercase; letter-spacing:0.1em;">📧 Automatizar Emails</h3>
+  <ul class="checklist">
+    <li onclick="toggleCheck(this)"><div class="check">✓</div><span>Configurar Email #1 (bienvenida inmediata)</span></li>
+    <li onclick="toggleCheck(this)"><div class="check">✓</div><span>Configurar Email #2 (seguimiento 48h)</span></li>
+    <li onclick="toggleCheck(this)"><div class="check">✓</div><span>Configurar Email Bonus Ejecutivo</span></li>
+    <li onclick="toggleCheck(this)"><div class="check">✓</div><span>Crear cuenta en Calendly y configurar cita de 15 min</span></li>
+    <li onclick="toggleCheck(this)"><div class="check">✓</div><span>Crear cita especial "Consulta Ejecutiva 30 min"</span></li>
+  </ul>
+
+  <div class="divider"></div>
+
+  <h3 style="font-family:'Playfair Display',serif; font-size:1rem; color:var(--gold); margin-bottom:12px; text-transform:uppercase; letter-spacing:0.1em;">📱 Redes Sociales</h3>
+  <ul class="checklist">
+    <li onclick="toggleCheck(this)"><div class="check">✓</div><span>Agregar link de landing page en bio de Instagram</span></li>
+    <li onclick="toggleCheck(this)"><div class="check">✓</div><span>Agregar link en bio de TikTok</span></li>
+    <li onclick="toggleCheck(this)"><div class="check">✓</div><span>Actualizar descripción de canal YouTube con el link</span></li>
+    <li onclick="toggleCheck(this)"><div class="check">✓</div><span>Publicar primer post/video presentando EF320 Visión</span></li>
+    <li onclick="toggleCheck(this)"><div class="check">✓</div><span>Crear primer anuncio de Lead Generation en Meta Ads</span></li>
+  </ul>
+</div>
+
+<footer>
+  <div style="font-family:'Playfair Display',serif; font-size:1.4rem; color:#C0C0C0; margin-bottom:6px;">
+    EF<span style="color:#F5C842;">320</span> <span style="font-size:0.9rem; color:#D4A017; font-style:italic;">Visión</span>
+  </div>
+  <p>Sistema de Captación de Leads · Angel Chavez · 2026</p>
+</footer>
+
+<script>
+  function showPanel(id) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleCheck(el) {
+    el.classList.toggle('done');
+  }
+</script>
+</body>
+</html>

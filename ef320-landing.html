@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EF320 Visión — Plan Financiero para tu Libertad Financiera</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #D4A017;
+    --gold-light: #F5C842;
+    --gold-dark: #A07812;
+    --silver: #C0C0C0;
+    --black: #060606;
+    --dark: #0E0E0E;
+    --card-bg: #111111;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+    background: radial-gradient(ellipse at 50% 30%, #1a1400 0%, #060606 70%);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(90deg, rgba(212,160,23,0.03) 0px, transparent 1px, transparent 80px),
+      repeating-linear-gradient(0deg, rgba(212,160,23,0.03) 0px, transparent 1px, transparent 80px);
+    pointer-events: none;
+  }
+
+  .logo-wrap {
+    margin-bottom: 32px;
+    animation: fadeDown 1s ease both;
+  }
+
+  .logo-wrap img {
+    width: min(340px, 80vw);
+    filter: drop-shadow(0 0 30px rgba(212,160,23,0.5));
+  }
+
+  .hero-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+    animation: fadeUp 1s 0.3s ease both;
+    opacity: 0;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    font-weight: 900;
+    line-height: 1.12;
+    max-width: 700px;
+    margin-bottom: 24px;
+    animation: fadeUp 1s 0.5s ease both;
+    opacity: 0;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: #bbb;
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+    animation: fadeUp 1s 0.7s ease both;
+    opacity: 0;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    padding: 18px 48px;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    color: #000;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    transition: filter 0.3s, transform 0.3s;
+    animation: fadeUp 1s 0.9s ease both;
+    opacity: 0;
+  }
+
+  .cta-btn:hover {
+    filter: brightness(1.15);
+    transform: translateY(-3px);
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0;
+  }
+
+  /* ── BENEFITS ── */
+  .section {
+    padding: 80px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    text-align: center;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    text-align: center;
+    margin-bottom: 56px;
+    line-height: 1.2;
+  }
+
+  .section-title span {
+    color: var(--gold-light);
+  }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+
+  .benefit-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(212,160,23,0.15);
+    padding: 32px 28px;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .benefit-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: linear-gradient(180deg, var(--gold-light), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .benefit-card:hover {
+    border-color: rgba(212,160,23,0.4);
+    transform: translateY(-4px);
+  }
+
+  .benefit-card:hover::before { opacity: 1; }
+
+  .benefit-icon {
+    font-size: 2rem;
+    margin-bottom: 16px;
+  }
+
+  .benefit-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: var(--gold-light);
+  }
+
+  .benefit-card p {
+    font-size: 0.88rem;
+    color: #999;
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* ── PROCESO ── */
+  .steps-bg {
+    background: linear-gradient(180deg, #060606 0%, #0d0900 50%, #060606 100%);
+    padding: 80px 24px;
+  }
+
+  .steps-grid {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0;
+    position: relative;
+  }
+
+  .steps-grid::before {
+    content: '';
+    position: absolute;
+    top: 36px;
+    left: 10%;
+    width: 80%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .step {
+    text-align: center;
+    padding: 0 20px;
+    position: relative;
+  }
+
+  .step-num {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    color: #000;
+    font-weight: 900;
+    font-size: 1.4rem;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    box-shadow: 0 0 30px rgba(212,160,23,0.3);
+  }
+
+  .step h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .step p {
+    font-size: 0.82rem;
+    color: #888;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ── FORM ── */
+  .form-section {
+    padding: 90px 24px;
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .form-card {
+    background: #0c0c0c;
+    border: 1px solid rgba(212,160,23,0.2);
+    padding: 48px 40px;
+    position: relative;
+  }
+
+  .form-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .form-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin-bottom: 8px;
+  }
+
+  .form-card .sub {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 36px;
+    font-weight: 300;
+  }
+
+  .field {
+    margin-bottom: 18px;
+    text-align: left;
+  }
+
+  .field label {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 7px;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    background: #161616;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(212,160,23,0.3);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    padding: 14px 16px;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--gold);
+    background: #1a1a1a;
+  }
+
+  .field select option { background: #161616; }
+
+  .field textarea { resize: vertical; min-height: 100px; }
+
+  .submit-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    color: #000;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: filter 0.3s, transform 0.3s;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+  }
+
+  .submit-btn:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+  }
+
+  .form-note {
+    font-size: 0.75rem;
+    color: #555;
+    margin-top: 16px;
+    font-weight: 300;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid rgba(212,160,23,0.15);
+    padding: 40px 24px;
+    text-align: center;
+  }
+
+  footer img {
+    width: 140px;
+    margin-bottom: 16px;
+    opacity: 0.85;
+  }
+
+  footer p {
+    font-size: 0.78rem;
+    color: #444;
+    font-weight: 300;
+  }
+
+  footer .gold-text { color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .steps-grid::before { display: none; }
+    .form-card { padding: 32px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="logo-wrap">
+    <!-- Logo placeholder — reemplazar src con ruta real del logo -->
+    <div style="
+      width:280px; height:140px;
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      border: 2px solid rgba(212,160,23,0.3);
+      background: #0a0a0a;
+      margin: 0 auto;
+    ">
+      <div style="font-family:'Playfair Display',serif; font-size:3rem; font-weight:900; color:#C0C0C0; line-height:1;">
+        EF<span style="color:#F5C842;">320</span>
+      </div>
+      <div style="font-family:'Playfair Display',serif; font-size:1.4rem; color:#D4A017; font-style:italic; letter-spacing:0.05em;">Visión</div>
+      <div style="width:80%; height:1px; background:linear-gradient(90deg,transparent,#D4A017,transparent); margin-top:6px;"></div>
+    </div>
+  </div>
+
+  <div class="hero-tag">Plan Financiero · Libertad Financiera</div>
+  <h1>Tu futuro financiero <span>comienza hoy</span></h1>
+  <p>Diseñamos un plan financiero personalizado para que alcances la independencia económica que mereces — sin complicaciones.</p>
+  <a href="#contacto" class="cta-btn">Agenda tu consulta gratis</a>
+</section>
+
+<div class="divider"></div>
+
+<!-- BENEFICIOS -->
+<div class="section">
+  <div class="section-label">Por qué EF320 Visión</div>
+  <h2 class="section-title">Lo que obtienes con <span>nuestro plan</span></h2>
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <div class="benefit-icon">📊</div>
+      <h3>Análisis Personalizado</h3>
+      <p>Evaluamos tu situación financiera actual para diseñar una estrategia única adaptada a tus metas.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🛡️</div>
+      <h3>Protección Familiar</h3>
+      <p>Aseguramos el bienestar de tu familia con soluciones que protegen lo que más importa.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">📈</div>
+      <h3>Crecimiento Sostenido</h3>
+      <p>Estrategias probadas para hacer crecer tu dinero de forma inteligente y constante.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🎯</div>
+      <h3>Metas Claras</h3>
+      <p>Definimos objetivos concretos con pasos específicos para que puedas medir tu progreso.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PROCESO -->
+<div class="steps-bg">
+  <div class="section-label" style="text-align:center;">Cómo funciona</div>
+  <h2 class="section-title" style="text-align:center; max-width:600px; margin:0 auto 56px;">
+    Tu camino hacia la <span>libertad financiera</span>
+  </h2>
+  <div class="steps-grid">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h4>Consulta Gratis</h4>
+      <p>Hablamos de tu situación y tus metas en una llamada sin compromiso.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h4>Plan Personalizado</h4>
+      <p>Creamos una estrategia financiera diseñada específicamente para ti.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h4>Implementación</h4>
+      <p>Ponemos el plan en marcha y te acompañamos en cada paso.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h4>Libertad Financiera</h4>
+      <p>Alcanzas tus metas y construyes el futuro que siempre quisiste.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FORMULARIO -->
+<div id="contacto" class="form-section">
+  <div class="form-card">
+    <h2>Agenda tu consulta <span style="color:var(--gold-light);">gratuita</span></h2>
+    <p class="sub">Completa el formulario y te contactaremos en menos de 24 horas.</p>
+
+    <div class="field">
+      <label>Nombre completo</label>
+      <input type="text" placeholder="Tu nombre">
+    </div>
+    <div class="field">
+      <label>Correo electrónico</label>
+      <input type="email" placeholder="correo@ejemplo.com">
+    </div>
+    <div class="field">
+      <label>Teléfono</label>
+      <input type="tel" placeholder="(000) 000-0000">
+    </div>
+    <div class="field">
+      <label>¿Cuál es tu meta financiera principal?</label>
+      <select>
+        <option value="" disabled selected>Selecciona una opción</option>
+        <option>Retirarme anticipadamente</option>
+        <option>Comprar una casa</option>
+        <option>Proteger a mi familia</option>
+        <option>Salir de deudas</option>
+        <option>Construir un fondo de emergencia</option>
+        <option>Invertir y hacer crecer mi dinero</option>
+        <option>Otra meta</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>¿Algo más que quieras compartir? (opcional)</label>
+      <textarea placeholder="Cuéntanos un poco más sobre tu situación…"></textarea>
+    </div>
+
+    <button class="submit-btn">Solicitar consulta gratuita →</button>
+    <p class="form-note">🔒 Tu información es 100% confidencial. Sin spam, sin compromiso.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div style="font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:900; color:#C0C0C0; margin-bottom:6px;">
+    EF<span style="color:#F5C842;">320</span> <span style="font-size:1.1rem; color:#D4A017; font-style:italic;">Visión</span>
+  </div>
+  <p style="margin-bottom:8px;"><span class="gold-text">Plan Financiero para tu Libertad Financiera</span></p>
+  <p>© 2026 EF320 Visión · Angel Chavez · Todos los derechos reservados</p>
+</footer>
+
+</body>
+</html>
